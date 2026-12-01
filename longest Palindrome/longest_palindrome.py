@@ -1,28 +1,15 @@
 class Solution:
     def longestPalindrome(self, s: str) -> str:
-        left = ""
-        rait = ""
-        p = ""
-        i = 0
-        n = len(s) // 2
+        left = 0
+        right = 0
+        n = len(s)
+        longist = ""
+        for i in range(n):
+            while left >= 0 and right <= n and s[left] == s[right]:
+                left -= 1
+                right += 1
 
-        while i < n + 1:
-            left += s[i]
-            i += 1
-        print(left)
-        while i > 0:
-            rait += s[i]
-            i -= 1
-        print(rait)
-
-        if left == rait:
-            p = p + left
-        if left == left[::-1]:
-            return left
-        elif rait == rait[::-1]:
-            return rait
-
-        return p
+        return s[left + 1 : right]
 
 
 s = "cbbd"
